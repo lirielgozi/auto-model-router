@@ -1,0 +1,4 @@
+{
+  "light": {"ground": "#cfc4fb", "on": "#22124f", "solid": "#6442c9", "onSolid": "#ffffff", "tint": "#eeeafe", "text": "#5a39bd", "card": "#ffffff", "ink": "#11151c", "muted": "#525b6a", "line": "#d9dfe8"},
+  "dark": {"ground": "#46318f", "on": "#ffffff", "solid": "#b7a5f8", "onSolid": "#1d1042", "tint": "#2a2346", "text": "#bfb0fa", "card": "#171b22", "ink": "#eef1f6", "muted": "#a6b0c0", "line": "#343c4a"}
+}

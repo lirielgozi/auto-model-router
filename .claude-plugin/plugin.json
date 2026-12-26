@@ -1,0 +1,43 @@
+{
+  "name": "auto-model-router",
+  "displayName": "Auto Model Router",
+  "description": "Two agents on cheaper models: argus checks and atlas does the work, so your main conversation stays small.",
+  "author": {
+    "name": "lirielgozi"
+  },
+  "homepage": "https://github.com/lirielgozi/auto-model-router",
+  "repository": "https://github.com/lirielgozi/auto-model-router",
+  "license": "MIT",
+  "userConfig": {
+    "session_rules": {
+      "type": "boolean",
+      "title": "Rules at session start",
+      "description": "Tell Claude at the start of a session which work goes to which agent.",
+      "default": true
+    },
+    "agent_safety": {
+      "type": "boolean",
+      "title": "Agent safety guard",
+      "description": "Stop argus and atlas from deleting things or force pushing, and argus from changing anything.",
+      "default": true
+    },
+    "command_guard": {
+      "type": "boolean",
+      "title": "Strict mode: command guard",
+      "description": "Block long shell work in the main conversation and name the agent to use.",
+      "default": false
+    },
+    "read_guard": {
+      "type": "boolean",
+      "title": "Strict mode: read guard",
+      "description": "Block reading a whole long log into the main conversation.",
+      "default": false
+    },
+    "reminders": {
+      "type": "boolean",
+      "title": "Strict mode: reminders",
+      "description": "Suggest an agent after 3 reads in a row or 3 browser calls in one turn.",
+      "default": false
+    }
+  }
+}

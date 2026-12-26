@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Folders the tests make and remove
+tests/run-*/

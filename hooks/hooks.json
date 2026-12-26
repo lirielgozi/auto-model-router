@@ -1,0 +1,54 @@
+{
+  "description": "Every command is written to run in sh, Git Bash and PowerShell. docs/how-it-works.md explains how.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \\' >/dev/null; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" session-start || python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" session-start || py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" session-start; exit 0 #' | Out-Null; python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" session-start; if (-not $?) { py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" session-start }; exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \\' >/dev/null; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" command || python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" command || py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" command; exit 0 #' | Out-Null; python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" command; if (-not $?) { py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" command }; exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \\' >/dev/null; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" read || python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" read || py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" read; exit 0 #' | Out-Null; python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" read; if (-not $?) { py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" read }; exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Read|Grep|Glob|WebSearch|WebFetch|Edit|Write|NotebookEdit|Agent|Task|mcp__Claude_Browser__.*|mcp__claude-in-chrome__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \\' >/dev/null; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" reminder || python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" reminder || py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" reminder; exit 0 #' | Out-Null; python \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" reminder; if (-not $?) { py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" reminder }; exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}

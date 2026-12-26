@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="{{theme}}">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap">
+<style>
+:root{ {{vars}} }
+*{box-sizing:border-box}
+body{margin:0;width:830px;height:470px;overflow:hidden;font:500 22px/1.35 "Instrument Sans","Segoe UI",sans-serif;color:var(--p-ink);-webkit-font-smoothing:antialiased}
+.pic{position:relative;width:830px;height:470px;overflow:hidden;background:var(--p-ground)}
+.say{position:absolute;left:36px;top:34px;width:274px;color:var(--p-on)}
+.say h1{margin:0;font-size:43px;line-height:1.08;white-space:pre-line;font-weight:680;letter-spacing:-.035em}
+.icon{position:absolute;left:36px;bottom:34px;width:76px;height:76px}
+.stage{position:absolute;left:326px;top:0;right:0;bottom:0}
+.card{position:absolute;background:var(--p-card);border-radius:18px;box-shadow:0 1px 0 rgb(255 255 255/.12) inset,0 14px 30px -10px color-mix(in srgb,var(--p-shade) 45%,transparent)}
+.mono{font-family:"Spline Sans Mono",Consolas,monospace}
+</style>
+<div class="pic agents">
+  <div class="say"><h1>Get more
+out of your
+Claude
+subscription.</h1></div>
+  <div class="icon">{{icon}}</div>
+  <div class="stage"><style>
+.agent{left:0;width:470px;height:192px;padding:18px 24px 0}
+.agent.one{top:34px}.agent.two{top:244px}
+.agent header{display:flex;align-items:center;gap:14px;height:52px;margin-bottom:14px}
+.agent header svg{width:52px;height:52px;flex:none}
+.agent h2{margin:0;word-spacing:.06em;font-size:32px;line-height:1;letter-spacing:-.025em;font-weight:680}
+.agent h2 b{color:var(--p-text);font-weight:680}
+.agent small{margin-left:auto;padding:5px 14px 6px;border-radius:99px;background:var(--p-tint);color:var(--p-text);font-size:22px;line-height:1.2;font-weight:600}
+.agent p{margin:0;display:flex;align-items:center;justify-content:space-between;height:48px;border-top:1.5px solid var(--p-line);font-size:24px}
+.agent p span{display:flex;align-items:center;gap:9px;color:var(--p-text);font-weight:650}
+.agent p svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="card agent one">
+  <header><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="13" fill="var(--p-solid)"/><g fill="none" stroke="var(--p-onSolid)" stroke-width="4.5" stroke-linecap="round"><circle cx="23" cy="23" r="10"/><path d="m31 31 9 9"/></g></svg><h2>argus <b>checks</b></h2><small>Haiku</small></header>
+  <p>Do the tests pass?<span>Yes<svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></svg></span></p>
+  <p>Is the build done?<span>Yes<svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></svg></span></p>
+</div>
+<div class="card agent two">
+  <header><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="13" fill="var(--p-solid)"/><path fill="var(--p-onSolid)" d="m13 39 2.500-9.500L32.500 12.500a3 3 0 0 1 4.200 0l2.800 2.800a3 3 0 0 1 0 4.200L22.500 36.500z"/></svg><h2>atlas <b>does</b></h2><small>Sonnet</small></header>
+  <p>Fix the menu<span>Done<svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></svg></span></p>
+  <p>Push the branch<span>Done<svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></svg></span></p>
+</div></div>
+</div>
+</html>

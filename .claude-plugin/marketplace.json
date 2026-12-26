@@ -1,0 +1,19 @@
+{
+  "name": "auto-model-router",
+  "description": "Get more out of your Claude subscription",
+  "owner": {
+    "name": "lirielgozi"
+  },
+  "plugins": [
+    {
+      "name": "auto-model-router",
+      "source": "./",
+      "description": "Two agents on cheaper models: argus checks and atlas does the work, so your main conversation stays small.",
+      "author": {
+        "name": "lirielgozi"
+      },
+      "homepage": "https://github.com/lirielgozi/auto-model-router",
+      "license": "MIT"
+    }
+  ]
+}
